@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/reset-74500c47fc37bcc2.css" integrity="sha384-j5aNa/X71J11abC8VkKDQlIoEP8VKvw4x5YuQeY48/YcACpb7JlsSYf0XUFMn+dz"/>
+        <link rel="stylesheet" href="/style-c7fab132ab0a0fbb.css" integrity="sha384-JKZGUCVyE0XyI3NLWiSW2yUw+BlJO0kpjhDd6hQ7lCpON2h4yTRmDbpVaNs5FNc5"/>
+        
+        
+        
+        <link rel="manifest" href="manifest.json">
+        <meta name="apple-mobile-web-app-title" content="Audimer">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
+        <link rel="apple-touch-icon" href="icon.png">
+    <link rel="modulepreload" href="/audimer-f20f5fb6efd08925.js" crossorigin="anonymous" integrity="sha384-NzJmk0WR79XYxdC1RuHNFrPFPy6kNHQUJM/ESgoLB+rRcZjAANfZY1UOe6IyY1Ij"><link rel="preload" href="/audimer-f20f5fb6efd08925_bg.wasm" crossorigin="anonymous" integrity="sha384-X343EIlEn6xWZFbIS7urW+VQhguZ8Ob2sGnKs3D5pGfBpJIU10p6Ew0GdC6aB/BE" as="fetch" type="application/wasm"></head>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registriert!', reg))
+                    .catch(err => console.error('Service Worker Fehler:', err));
+            });
+        }
+    </script>
+    <body>
+<script type="module">
+import init, * as bindings from '/audimer-f20f5fb6efd08925.js';
+const wasm = await init({ module_or_path: '/audimer-f20f5fb6efd08925_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script></body>
+</html>

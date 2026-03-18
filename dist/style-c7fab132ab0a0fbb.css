@@ -1,0 +1,137 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 24px;
+    padding: 40px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #222;
+}
+
+#description {
+    font-size: 1rem;
+    color: #777;
+    margin: 10px 0 40px 0;
+    line-height: 1.5;
+    white-space: normal;
+}
+
+#time {
+    font-size: 5rem;
+    font-weight: bold;
+    margin: 0 0 40px 0;
+    color: #111;
+    font-variant-numeric: tabular-nums;
+    /* Verhindert, dass die Uhrzeit "wackelt" */
+}
+
+/* Container für die Haupt-Buttons */
+.controls {
+    display: flex;
+    gap: 15px;
+    /* Abstand zwischen den Knöpfen */
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+button {
+    padding: 14px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    background-color: #e0e4e8;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    min-width: 140px;
+    max-width: 200px;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Design für aktivierte Buttons */
+button.active {
+    background-color: #4A90E2;
+    /* Sanftes, klares Blau */
+    color: white;
+}
+
+/* Einstellungen ganz unten */
+.settings {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+    border-top: 1px solid #eee;
+    padding-top: 30px;
+}
+
+.setting-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.setting-group input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+.setting-group input:focus {
+    outline: none;
+    border-color: #4A90E2;
+}
+
+.reset-btn {
+    background-color: transparent;
+    color: #888;
+    font-size: 0.9rem;
+    padding: 8px;
+    margin-top: 10px;
+    max-width: none;
+}
+
+.reset-btn:hover {
+    color: #333;
+    background-color: #f0f0f0;
+}
